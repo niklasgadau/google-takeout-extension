@@ -38,22 +38,22 @@ function normalizeEntries(entries = []) {
     .filter((entry) => entry && typeof entry.url === "string" && entry.url.length);
 }
 
+function buildHeaderFlags(headers) {
+  if (!headers.length) return "";
+  const lines = headers.map((header) => `  --header=${shellSingleQuote(header)}`);
+  return lines.join(" \\\n") + " \\\n";
+}
+
 function buildWgetCommand(entry) {
   const headers = toHeaderLines(entry.headers, "wget");
-  const headerFlags = headers
-    .map((header) => `  --header=${shellSingleQuote(header)} \\\n+`)
-    .join("");
-
+  const headerFlags = buildHeaderFlags(headers);
   return `${WGET_FLAG_PREFIX} \\
 ${headerFlags}  ${shellSingleQuote(entry.url)}`;
 }
 
 function buildAria2Command(entry) {
   const headers = toHeaderLines(entry.headers, "aria2");
-  const headerFlags = headers
-    .map((header) => `  --header=${shellSingleQuote(header)} \\\n+`)
-    .join("");
-
+  const headerFlags = buildHeaderFlags(headers);
   return `${ARIA2_FLAG_PREFIX} \\
 ${headerFlags}  ${shellSingleQuote(entry.url)}`;
 }

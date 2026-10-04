@@ -38,5 +38,6 @@ describe("export snippet helpers", () => {
     expect(snippet).toContain("aria2c");
     expect(snippet).toContain("--max-concurrent-downloads=1");
     expect(snippet).toContain("--header='Cookie: SID=abc'");
+    expect(snippet).not.toContain("\n+");
   });
 });
